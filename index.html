@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sort Race</title>
+
+    <!-- icone da aba: bandeira quadriculada de chegada, desenhada em svg (favicon.svg) -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- fonte do google fonts (gratuita), se tiver sem internet ele usa a do sistema -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- menu em formato de pilula, inspirado na rhode -->
+    <nav class="menu">
+        <div class="menu-links">
+            <a href="#config">Configuração</a>
+            <a href="#vetores">Vetores</a>
+        </div>
+        <span class="menu-logo">sort race</span>
+        <div class="menu-links">
+            <a href="#resultados">Resultados</a>
+            <a href="#graficos">Gráficos</a>
+        </div>
+    </nav>
+
+    <!-- topo: nome gigante + barrinhas que parecem um vetor sendo ordenado -->
+    <header class="hero">
+        <h1 class="hero-titulo">sort race</h1>
+
+        <!-- pista de corrida desenhada em svg (so codigo, sem imagem) -->
+        <svg class="pista" id="pista-svg" viewBox="0 0 1000 260" aria-hidden="true">
+            <defs>
+                <!-- o caminho da pista: uma curva em S que atravessa a tela -->
+                <path id="pista" d="M -60 200 C 120 40, 300 40, 400 130 S 640 250, 760 140 S 940 30, 1060 90"/>
+
+                <!-- o carrinho de f1 visto de cima, apontando pra direita
+                     as cores vem de variaveis (--corpo, --detalhe, --capacete),
+                     assim eu desenho uma vez so e cada carro tem a sua pintura -->
+                <symbol id="carro" viewBox="-38 -18 76 36" overflow="visible">
+                    <!-- sombrinha embaixo do carro -->
+                    <ellipse cx="0" cy="2" rx="36" ry="14" fill="#000" opacity="0.25"/>
+
+                    <!-- suspensao: os bracinhos que ligam as rodas no carro -->
+                    <g stroke="#4a3a40" stroke-width="1.3">
+                        <line x1="-22" y1="-10" x2="-12" y2="-5"/>
+                        <line x1="-22" y1="10" x2="-12" y2="5"/>
+                        <line x1="18" y1="-10" x2="8" y2="-4"/>
+                        <line x1="18" y1="10" x2="8" y2="4"/>
+                    </g>
+
+                    <!-- pneus de tras (mais largos) e da frente, com listrinhas de banda -->
+                    <g fill="#1d1418" stroke="#7a6870" stroke-width="1">
+                        <rect x="-30" y="-18" width="15" height="9" rx="3"/>
+                        <rect x="-30" y="9" width="15" height="9" rx="3"/>
+                        <rect x="12" y="-17" width="12" height="8" rx="3"/>
+                        <rect x="12" y="9" width="12" height="8" rx="3"/>
+                    </g>
+                    <g stroke="#ffffff" stroke-width="0.8" opacity="0.35">
+                        <line x1="-26" y1="-17" x2="-26" y2="-10"/><line x1="-20" y1="-17" x2="-20" y2="-10"/>
+                        <line x1="-26" y1="10" x2="-26" y2="17"/><line x1="-20" y1="10" x2="-20" y2="17"/>
+                        <line x1="18" y1="-16" x2="18" y2="-10"/><line x1="18" y1="10" x2="18" y2="16"/>
+                    </g>
+
+                    <!-- asa de tras com as plaquinhas das pontas -->
+                    <rect x="-37" y="-14" width="8" height="28" rx="1.5" style="fill: var(--detalhe)"/>
+                    <rect x="-37" y="-15" width="9" height="3" rx="1" style="fill: var(--corpo)"/>
+                    <rect x="-37" y="12" width="9" height="3" rx="1" style="fill: var(--corpo)"/>
+                    <line x1="-33" y1="-13" x2="-33" y2="13" stroke="#1d1418" stroke-width="0.8" opacity="0.4"/>
+
+                    <!-- corpo: mais largo no meio (sidepods) e afinando no bico -->
+                    <path d="M -30 -5 L -19 -6 Q -13 -12 -3 -11 L 6 -6 L 22 -3.5 Q 34 -2 37 0 Q 34 2 22 3.5 L 6 6 L -3 11 Q -13 12 -19 6 L -30 5 Z"
+                          style="fill: var(--corpo)" stroke="#1d1418" stroke-width="0.8"/>
+
+                    <!-- faixa no meio do carro, do motor ate o bico -->
+                    <path d="M -29 -1.8 L 30 -0.9 L 30 0.9 L -29 1.8 Z" style="fill: var(--detalhe)"/>
+
+                    <!-- entradas de ar nas laterais -->
+                    <path d="M -4 -9.5 L 3 -6.5 L -4 -6.5 Z" fill="#1d1418" opacity="0.6"/>
+                    <path d="M -4 9.5 L 3 6.5 L -4 6.5 Z" fill="#1d1418" opacity="0.6"/>
+
+                    <!-- cockpit, capacete do piloto e o halo (o arco de protecao) -->
+                    <ellipse cx="-1" cy="0" rx="7.5" ry="4.2" fill="#1d1418"/>
+                    <circle cx="0.5" cy="0" r="3.1" style="fill: var(--capacete)"/>
+                    <rect x="2" y="-1.6" width="1.6" height="3.2" rx="0.6" fill="#1d1418" opacity="0.8"/>
+                    <ellipse cx="0" cy="0" rx="8.5" ry="5.2" fill="none" stroke="#2b2b2b" stroke-width="1.3"/>
+                    <line x1="8.5" y1="0" x2="12" y2="0" stroke="#2b2b2b" stroke-width="1.3"/>
+
+                    <!-- asa da frente com as plaquinhas das pontas -->
+                    <rect x="32" y="-16" width="5" height="32" rx="1.5" style="fill: var(--detalhe)"/>
+                    <rect x="31" y="-17" width="7" height="3" rx="1" style="fill: var(--corpo)"/>
+                    <rect x="31" y="14" width="7" height="3" rx="1" style="fill: var(--corpo)"/>
+                </symbol>
+            </defs>
+
+            <!-- zebra da pista: um traco grosso rosa e um tracejado branco por cima -->
+            <use href="#pista" class="zebra-rosa"/>
+            <use href="#pista" class="zebra-branca"/>
+            <!-- asfalto -->
+            <use href="#pista" class="asfalto"/>
+            <!-- faixa tracejada do meio -->
+            <use href="#pista" class="faixa-meio"/>
+
+            <!-- os carros
+                 dur = tempo pra dar a volta (cada um tem um, ai eles se ultrapassam)
+                 begin negativo = o carro ja comeca no meio da pista, pra nao sairem todos juntos
+                 o translate(0, -9) ou (0, 9) coloca o carro na faixa de cima ou de baixo -->
+            <g style="--corpo: #e46a8e; --detalhe: #ffffff; --capacete: #ffd166">
+                <g transform="translate(0, -9) scale(0.95)">
+                    <use href="#carro" x="-38" y="-18" width="76" height="36"/>
+                    <text x="-21" y="2.6" class="numero">7</text>
+                </g>
+                <animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#pista"/></animateMotion>
+            </g>
+
+            <g style="--corpo: #9b6bd6; --detalhe: #ffd1e0; --capacete: #ffffff">
+                <g transform="translate(0, 9) scale(0.95)">
+                    <use href="#carro" x="-38" y="-18" width="76" height="36"/>
+                    <text x="-21" y="2.6" class="numero">22</text>
+                </g>
+                <animateMotion dur="5.7s" begin="-1.2s" repeatCount="indefinite" rotate="auto"><mpath href="#pista"/></animateMotion>
+            </g>
+
+            <g style="--corpo: #4cc9f0; --detalhe: #ff7aa2; --capacete: #ffffff">
+                <g transform="translate(0, -9) scale(0.95)">
+                    <use href="#carro" x="-38" y="-18" width="76" height="36"/>
+                    <text x="-21" y="2.6" class="numero">11</text>
+                </g>
+                <animateMotion dur="6.4s" begin="-3s" repeatCount="indefinite" rotate="auto"><mpath href="#pista"/></animateMotion>
+            </g>
+
+            <g style="--corpo: #ffd166; --detalhe: #e46a8e; --capacete: #9b6bd6">
+                <g transform="translate(0, 9) scale(0.95)">
+                    <use href="#carro" x="-38" y="-18" width="76" height="36"/>
+                    <text x="-21" y="2.6" class="numero">3</text>
+                </g>
+                <animateMotion dur="7.2s" begin="-5s" repeatCount="indefinite" rotate="auto"><mpath href="#pista"/></animateMotion>
+            </g>
+        </svg>
+
+        <div class="hero-rodape">
+            <p>Qual algoritmo de ordenação chega primeiro? Bubble, Insertion, Quick, Merge e cia. na mesma pista, disputando a pole position.</p>
+            <a href="#config" class="botao">Começar <span class="seta">→</span></a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 1) config: onde escolho a entrada e os algoritmos -->
+        <section class="secao" id="config">
+            <h2>Monte sua corrida</h2>
+
+            <form id="form-config" class="cartao">
+
+                <!-- os values precisam bater com o main.js -->
+                <div class="campo">
+                    <label for="tipo">Tipo de entrada</label>
+                    <select id="tipo">
+                        <option value="aleatorio">Aleatório</option>
+                        <option value="crescente">Crescente</option>
+                        <option value="decrescente">Decrescente</option>
+                        <option value="quase-ordenado">Quase ordenado (~5%)</option>
+                        <option value="arquivo">Arquivo .txt</option>
+                    </select>
+                </div>
+
+                <!-- so aparece quando escolho "arquivo" (o main.js tira o escondido) -->
+                <div class="campo escondido" id="campo-arquivo">
+                    <label for="arquivo">Arquivo .txt</label>
+                    <input type="file" id="arquivo" accept=".txt">
+                    <small id="info-arquivo">Nenhum arquivo carregado.</small>
+                </div>
+
+                <div class="campo">
+                    <label for="tamanhos">Tamanhos (n)</label>
+                    <input type="text" id="tamanhos" value="1000, 2000, 4000, 8000">
+                    <small>Separe por vírgula. Tamanhos que dobram facilitam a análise.</small>
+                </div>
+
+                <!-- os checkbox ficam escondidos, o que aparece eh a pilula (label) -->
+                <!-- o value eh o nome da funcao no script.js da malu -->
+                <fieldset class="campo">
+                    <legend>Algoritmos</legend>
+                    <div class="pilulas">
+                        <label class="pilula"><input type="checkbox" name="algoritmo" value="BubbleSort" checked> Bubble</label>
+                        <label class="pilula"><input type="checkbox" name="algoritmo" value="InsertionSort" checked> Insertion</label>
+                        <label class="pilula"><input type="checkbox" name="algoritmo" value="SelectionSort" checked> Selection</label>
+                        <label class="pilula"><input type="checkbox" name="algoritmo" value="ShellSort" checked> Shell</label>
+                        <label class="pilula"><input type="checkbox" name="algoritmo" value="HeapSort" checked> Heap</label>
+                        <label class="pilula"><input type="checkbox" name="algoritmo" value="QuickSort" checked> Quick</label>
+                        <label class="pilula"><input type="checkbox" name="algoritmo" value="MergeSort" checked> Merge</label>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="botao">Gerar vetores <span class="seta">→</span></button>
+
+                <!-- mensagens de erro aparecem aqui -->
+                <p id="mensagem" class="mensagem"></p>
+            </form>
+        </section>
+
+        <!-- 2) faixa rosa tipo o "new arrivals" da hush, com os vetores gerados -->
+        <section class="faixa" id="vetores">
+            <h2>Vetores na largada</h2>
+            <div id="preview-vetores" class="grade-vetores">
+                <p class="vazio">Gere os vetores para vê-los aqui.</p>
+            </div>
+        </section>
+
+        <!-- 3) tabela pronta pra parte de medicao preencher -->
+        <section class="secao" id="resultados">
+            <h2>Quem chegou primeiro</h2>
+            <div class="cartao cartao-tabela">
+                <table class="tabela">
+                    <thead>
+                        <tr>
+                            <th>Algoritmo</th>
+                            <th>n</th>
+                            <th>Tipo de entrada</th>
+                            <th>Tempo (ms)</th>
+                            <th>Comparações</th>
+                            <th>Movimentações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-resultados">
+                        <tr><td colspan="6" class="vazio">Sem resultados ainda.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4) so os espacos dos graficos, cada canvas tem um id -->
+        <section class="secao" id="graficos">
+            <h2>A corrida em números</h2>
+            <div class="grade-graficos">
+                <div class="grafico"><h3>Tempo × n</h3><canvas id="grafico-tempo"></canvas></div>
+                <div class="grafico"><h3>Comparações × n</h3><canvas id="grafico-comparacoes"></canvas></div>
+                <div class="grafico"><h3>Movimentações × n</h3><canvas id="grafico-movimentacoes"></canvas></div>
+                <div class="grafico"><h3>Comparação entre algoritmos</h3><canvas id="grafico-barras"></canvas></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- rodape simples com o nome do grupo -->
+    <footer class="rodape">
+        <p>Desenvolvido por: Lauane Alves Santana, Maria Luiza Martins Nunes e Sarah Marques Pendenza</p>
+    </footer>
+
+    <!-- a ordem importa: primeiro algoritmos e dados, o main.js por ultimo pq usa os dois -->
+    <script src="js/script.js"></script>
+    <script src="js/dados.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
