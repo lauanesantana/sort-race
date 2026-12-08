@@ -448,3 +448,74 @@ fieldset.campo {
         justify-content: center;
     }
 }
+
+
+/* ---------------- ajustes visuais dos graficos ---------------- */
+
+.cabecalho-graficos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.cabecalho-graficos h2 {
+    margin: 0;
+}
+
+.grafico-largo {
+    grid-column: 1 / -1;
+}
+
+.grafico-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.grafico-topo h3 {
+    margin: 0;
+}
+
+.tag-telemetria {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--rosa-escuro);
+    background: var(--rosa-claro);
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.controles-grafico {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.select-pilula,
+.botao-secundario {
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--rosa);
+    background: var(--branco);
+    color: var(--texto);
+    font-family: var(--fonte);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.botao-secundario:hover,
+.select-pilula:focus {
+    outline: none;
+    background: var(--rosa);
+    color: var(--branco);
+}

@@ -237,19 +237,44 @@
 
         <!-- 4) so os espacos dos graficos, cada canvas tem um id -->
         <section class="secao" id="graficos">
-            <h2>A corrida em números</h2>
-            
+            <div class="cabecalho-graficos">
+                <h2>Telemetria da corrida</h2>
+                <button type="button" id="btn-escala" class="botao-secundario">Escala: Linear</button>
+            </div>
+
             <div class="grade-graficos">
-                <div class="grafico"><h3>Tempo × n</h3><canvas id="grafico-tempo"></canvas></div>
-                
-                <div class="grafico"><h3>Comparações × n</h3><canvas id="grafico-comparacoes"></canvas></div>
-                
-                <div class="grafico"><h3>Movimentações × n</h3><canvas id="grafico-movimentacoes"></canvas></div>
-                
+                <!-- Destaque 1: ocupa a largura inteira -->
+                <div class="grafico grafico-largo">
+                    <div class="grafico-topo">
+                        <h3>Tempo de volta (Tempo × n)</h3>
+                        <span class="tag-telemetria">Curva de complexidade</span>
+                    </div>
+                    <canvas id="grafico-tempo"></canvas>
+                </div>
+
+                <!-- Meio: dois gráficos lado a lado -->
                 <div class="grafico">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                        <h3 style="margin: 0;">Comparação entre algoritmos</h3>
-                        <select id="select-n-barras"></select>
+                    <h3>Comparações × n</h3>
+                    <canvas id="grafico-comparacoes"></canvas>
+                </div>
+
+                <div class="grafico">
+                    <h3>Movimentações × n</h3>
+                    <canvas id="grafico-movimentacoes"></canvas>
+                </div>
+
+                <!-- Destaque 2: placar horizontal estilo F1 -->
+                <div class="grafico grafico-largo">
+                    <div class="grafico-topo">
+                        <h3>Classificação final (Pole Position)</h3>
+                        <div class="controles-grafico">
+                            <select id="select-metrica-barras" class="select-pilula">
+                                <option value="tempo">Tempo (ms)</option>
+                                <option value="comparacoes">Comparações</option>
+                                <option value="movimentacoes">Movimentações</option>
+                            </select>
+                            <select id="select-n-barras" class="select-pilula"></select>
+                        </div>
                     </div>
                     <canvas id="grafico-barras"></canvas>
                 </div>
