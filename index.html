@@ -238,11 +238,21 @@
         <!-- 4) so os espacos dos graficos, cada canvas tem um id -->
         <section class="secao" id="graficos">
             <h2>A corrida em números</h2>
+            
             <div class="grade-graficos">
                 <div class="grafico"><h3>Tempo × n</h3><canvas id="grafico-tempo"></canvas></div>
+                
                 <div class="grafico"><h3>Comparações × n</h3><canvas id="grafico-comparacoes"></canvas></div>
+                
                 <div class="grafico"><h3>Movimentações × n</h3><canvas id="grafico-movimentacoes"></canvas></div>
-                <div class="grafico"><h3>Comparação entre algoritmos</h3><canvas id="grafico-barras"></canvas></div>
+                
+                <div class="grafico">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <h3 style="margin: 0;">Comparação entre algoritmos</h3>
+                        <select id="select-n-barras"></select>
+                    </div>
+                    <canvas id="grafico-barras"></canvas>
+                </div>
             </div>
         </section>
 
@@ -254,9 +264,11 @@
     </footer>
 
     <!-- a ordem importa: primeiro algoritmos e dados, o main.js por ultimo pq usa os dois -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/script.js"></script>
     <script src="js/dados.js"></script>
     <script src="js/medicao.js"></script>
+    <script src="js/graficos.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

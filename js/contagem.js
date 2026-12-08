@@ -19,7 +19,7 @@ function Maior (a, b){
 
 function Menor(a, b){
     contador.comparacoes++;
-    return a > b;
+    return a < b;
 }
 
 function MenorOuIgual(a, b){
