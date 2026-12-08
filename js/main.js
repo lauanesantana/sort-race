@@ -163,7 +163,16 @@ form.addEventListener("submit", function(evento){
     const nomeTipo = selectTipo.options[selectTipo.selectedIndex].text;
     MostrarVetores(nomeTipo, vetores);
 
-    /* daqui pra frente eh a parte de execucao/medicao (outra pessoa do grupo):
-       pra cada vetor e cada algoritmo marcado -> fazer copia identica, ordenar,
-       medir e preencher a tabela e os graficos */
+    const algoritmosMarcados = [];
+    const caixas = document.querySelectorAll('input[name="algoritmo"]:checked');
+    for(let i = 0; i <= caixas.length - 1; i++){
+        algoritmosMarcados.push(caixas[i].value);
+    }
+
+    if(algoritmosMarcados.length === 0){
+        mensagem.textContent = "Marque pelo menos um algoritmo.";
+        return;
+    }
+
+    ExecutarMedicao(algoritmosMarcados, vetores, nomeTipo);
 });
