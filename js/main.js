@@ -145,9 +145,11 @@ form.addEventListener("submit", function(evento){
         tamanhos = tamanhos.filter(function(n){ return n <= vetorDoArquivo.length; });
 
         if(ignorados.length > 0){
-            mensagem.textContent = "O arquivo tem " + vetorDoArquivo.length +
-                                   " valores; tamanhos ignorados: " + ignorados.join(", ") + ".";
+            infoArquivo.textContent = "Arquivo com " + vetorDoArquivo.length + " valores; tamanhos ignorados: " + ignorados.join(", ") + ".";
+        } else {
+            infoArquivo.textContent = "Arquivo carregado com " + vetorDoArquivo.length + " valores.";
         }
+        
         if(tamanhos.length === 0){
             return;
         }
